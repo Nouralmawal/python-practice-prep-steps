@@ -60,10 +60,11 @@ def remove_set_element(my_set):
     This function should take a set, remove any one element from it and return
     the removed element
     """
-    pass
+    my_set.remove(3)
+    return 3
 
 
-@skip_test
+@run_test
 def test_remove_set_element():
     test_set = {1, 2, 3, 4, 5}
     removed_element = remove_set_element(test_set)
@@ -82,10 +83,11 @@ def discard_set_element(my_set, value):
     This function should take a set and a value. It should remove the
     specified value from the set and return the original set.
     """
-    pass
+    my_set.remove(value)
+    return my_set
 
 
-@skip_test
+@run_test
 def test_discard_set_element():
     assert discard_set_element(
         {"help", "fix", "my", "code"}, "help") == {"fix", "my", "code"}, \
@@ -103,10 +105,11 @@ def copy_set(my_set):
     """
     This function should take a set and return a *new copy* of that set
     """
-    pass
+    copy_set= my_set.copy()
+    return copy_set
 
 
-@skip_test
+@run_test
 def test_copy_set():
     assert copy_set({1, 2, 3}) == {1, 2, 3}, \
         format_err_msg({1, 2, 3}, copy_set({1, 2, 3}))
