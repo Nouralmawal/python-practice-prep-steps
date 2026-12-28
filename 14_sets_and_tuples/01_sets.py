@@ -39,10 +39,13 @@ def is_in_set(my_set, element):
     This function should take a set and an element and return True if the set
     contains the element and False otherwise
     """
-    pass
+    if element in my_set:
+        return True
+    else:
+        return False
 
 
-@skip_test
+@run_test
 def test_is_in_set():
     assert is_in_set({5, 2, 3, 4}, 1) is False, \
         format_err_msg(False, is_in_set({5, 2, 3, 4}, 1))
