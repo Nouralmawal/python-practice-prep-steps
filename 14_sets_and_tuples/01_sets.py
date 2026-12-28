@@ -12,7 +12,10 @@ def create_set(numbers):
     """
     This function should take a list of numbers and convert it to a set
     """
-    pass
+    my_list=numbers
+    my_set= set()
+    my_set.update(my_list)
+    return my_set
 
 
 @run_test
