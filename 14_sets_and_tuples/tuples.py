@@ -13,7 +13,8 @@ def create_tuple(arg_1, arg_2):
     This function takes two arguments and should return a tuple
         containing the arguments
     """
-    pass
+    my_tuple=(arg_1,arg_2)
+    return my_tuple
 
 
 @run_test
@@ -34,10 +35,13 @@ def tuple_to_list(my_tuple):
     """
     This function should convert the given tuple to a list
     """
-    pass
+    my_list=[]
+    for i , item in enumerate(my_tuple):
+        my_list.append(my_tuple[i])
+    return my_list
 
 
-@skip_test
+@run_test
 def test_tuple_to_list():
     assert tuple_to_list(("Alex", "Windows")) == ["Alex", "Windows"], \
         format_err_msg(["Alex", "Windows"], tuple_to_list(("Alex", "Windows")))
@@ -55,10 +59,17 @@ def count_threes(my_tuple):
     This function should return the number of times the string "three" appears
         in the given tuple
     """
-    pass
+    count=0
+    for i in range(len(my_tuple)):
+        
+        if my_tuple[i]=="three":
+            count +=1
+    return count
 
 
-@skip_test
+
+
+@run_test
 def test_count_threes():
     assert count_threes((1, 2, 3, 4, 5)) == 0, \
         format_err_msg(0, count_threes((1, 2, 3, 4, 5)))
@@ -76,10 +87,13 @@ def get_index_of_five(my_tuple):
     """
     This function takes a tuple and should return the index of the number 5
     """
-    pass
+    count=0
+    for i , item in enumerate(my_tuple):
+        if item==5:
+            return i
 
 
-@skip_test
+@run_test
 def test_get_index_of_five():
     assert get_index_of_five((1, 6, 5, 2, 5)) == 2, \
         format_err_msg(2, get_index_of_five((1, 6, 5, 2, 5)))
@@ -95,10 +109,12 @@ def get_second_to_last_element(my_tuple):
     """
     This function takes a tuple and should return the 2nd to last element
     """
-    pass
+    for i , item in enumerate(my_tuple):
+        if i == len(my_tuple)-1:
+            return my_tuple[i-1]
 
 
-@skip_test
+@run_test
 def test_get_second_to_last_element():
     assert get_second_to_last_element((1, 6, 5, 2, 5)) == 2, \
         format_err_msg(2, get_second_to_last_element((1, 6, 5, 2, 5)))
@@ -119,10 +135,10 @@ def get_last_three_elements(my_tuple):
     """
     This function should return the final 3 elements of the given tuple
     """
-    pass
+    final_index=len(my_tuple)-1
+    return my_tuple[final_index-2] ,my_tuple[final_index-1],my_tuple[final_index]
 
-
-@skip_test
+@run_test
 def test_get_last_three_elements():
     assert get_last_three_elements((1, 6, 5, 2, 5)) == (5, 2, 5), \
         format_err_msg((5, 2, 5), get_last_three_elements((1, 6, 5, 2, 5)))
@@ -150,10 +166,16 @@ def check_element_is_present(my_tuple, element):
     True - if the element is present in the tuple
     False - if the element is NOT present in the tuple
     """
-    pass
+    for i,item in enumerate(my_tuple):
+        bool=False
+        if element in my_tuple:
+            bool=True
+        return bool
+    
+        
 
 
-@skip_test
+@run_test
 def test_check_element_is_present():
     assert check_element_is_present((1, 6, 5, 2, 5), 6) is True, \
         format_err_msg(True,
@@ -189,10 +211,16 @@ def tuple_switcheroo(*args):
 
     E.g: tuple_switcheroo(1,2,3) should return (3,2,1)
     """
-    pass
+    my_list=[]
+    my_tuple=()
+    for num in reversed(args):
+        my_list.append(num)
+    my_tuple=tuple(my_list)
+    return my_tuple
 
 
-@skip_test
+
+@run_test
 def test_tuple_switcheroo():
     assert tuple_switcheroo(3, 4) == (4, 3), \
         format_err_msg((4, 3), tuple_switcheroo(3, 4))
