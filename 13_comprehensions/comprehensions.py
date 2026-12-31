@@ -134,22 +134,21 @@ Please refactor `switch_name_and_id` to use a **dictionary comprehension**.
 """
 
 def switch_name_and_id(data):
-    switched_data = {}
+    switched_data = { id:name for name , id  in data.items() }
 
-    for record in data.items():
-        switched_data[record[1]] = record[0]
+
 
     return switched_data
 
 
-@skip_test
+@run_test
 def test_switch_name_and_id_passed_empty_dict_returns_empty_dict_():
     assert switch_name_and_id({}) == {}, format_err_msg(
         {}, switch_name_and_id({})
     )
 
 
-@skip_test
+@run_test
 def test_switch_name_and_id_returns_dict_with_single_swapped_key_and_value():
     assert switch_name_and_id({"Alex": "a7d29w"}) == {
         "a7d29w": "Alex"
@@ -166,7 +165,7 @@ def test_switch_name_and_id_returns_dict_with_single_swapped_key_and_value():
     }, format_err_msg({"p3f44m": "Cat"}, switch_name_and_id({"Cat": "p3f44m"}))
 
 
-@skip_test
+@run_test
 def test_switch_name_and_id_returns_dict_with_swapped_keys_and_values():
     assert switch_name_and_id({"Alex": "a7d29w", "Chon": "z2r51e"}) == {
         "a7d29w": "Alex",
